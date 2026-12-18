@@ -1,0 +1,424 @@
+/* --- Palet Warna ---
+   Primary:    #1e3a5f  (Deep Navy)
+   Secondary:  #2563eb  (Royal Blue)
+   Accent:     #f59e0b  (Amber Gold)
+   Text:       #1f2937  (Charcoal Gray)
+   Background: #f8fafc  (Light Slate)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* --- Base (Mobile) --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8fafc;
+  color: #1f2937;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Responsive Images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3 {
+  color: #1e3a5f;
+}
+
+/* Navbar Responsif - Mobile (Logo kiri, Hamburger kanan) */
+#main-header {
+  background-color: #1e3a5f;
+  color: #ffffff;
+  border-bottom: 4px solid #f59e0b;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #f59e0b;
+}
+
+/* Checkbox Hack Hamburger */
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.nav-toggle-label span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 3px;
+}
+
+nav {
+  display: none;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.nav-toggle:checked ~ nav {
+  display: block;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+nav a {
+  display: block;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+/* Layout Utama - Mobile: 1 kolom penuh */
+main {
+  flex: 1;
+  width: 92%;
+  max-width: 1200px;
+  margin: 24px auto;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.08);
+  margin-bottom: 20px;
+}
+
+.profile-section {
+  text-align: center;
+}
+
+.profile-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #f59e0b;
+  margin: 0 auto 16px;
+}
+
+.subtitle {
+  color: #2563eb;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  background-color: #f59e0b;
+  margin-top: 6px;
+  border-radius: 2px;
+}
+
+.intro-text::first-letter {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e3a5f;
+}
+
+/* Sidebar */
+.sidebar-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.92rem;
+}
+
+.sidebar-list li {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sidebar-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Card Layout (Portfolio / Skill) - Mobile: 1 kolom */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.item-card {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #2563eb;
+  border-radius: 8px;
+  padding: 18px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(30, 58, 95, 0.12);
+}
+
+.item-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background-color: #dbeafe;
+  color: #1e3a5f;
+  border-radius: 20px;
+}
+
+/* Tabel Responsif dengan Zebra-Striping & Hover */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+thead {
+  background-color: #1e3a5f;
+  color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #eff6ff;
+}
+
+tbody tr:hover {
+  background-color: #dbeafe;
+}
+
+/* Form Styling (contact.html) */
+#contact-form label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #1e3a5f;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background-color: #f8fafc;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #2563eb;
+  outline: none;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+button[type="submit"] {
+  width: 100%;
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #1e3a5f;
+}
+
+/* Footer - Mobile: tersusun vertikal */
+#main-footer {
+  background-color: #1e3a5f;
+  color: #e2e8f0;
+  padding: 20px 0;
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+.footer-container {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: #f59e0b;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* --- Tablet (768px+) --- */
+@media (min-width: 768px) {
+  /* Navbar horizontal */
+  .nav-toggle-label {
+    display: none;
+  }
+
+  nav {
+    display: block;
+    width: auto;
+    margin-top: 0;
+  }
+
+  nav ul {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  /* Layout 2 kolom (konten utama + sidebar) menggunakan Grid */
+  .page-grid {
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* Card Grid: auto-fill minmax (2 kolom di tablet) */
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  button[type="submit"] {
+    width: auto;
+  }
+
+  /* Footer horizontal (Flexbox) */
+  .footer-container {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* --- Desktop (1024px+) --- */
+@media (min-width: 1024px) {
+  .nav-container,
+  main,
+  .footer-container {
+    width: 94%;
+    max-width: 1280px;
+  }
+
+  main {
+    margin: 36px auto;
+  }
+
+  .card {
+    padding: 28px;
+  }
+
+  /* Konten lebih lebar, layout utama lebih proporsional */
+  .page-grid {
+    grid-template-columns: 3fr 1fr;
+    gap: 32px;
+  }
+
+  /* Card Grid: 3 kolom di desktop */
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+}
